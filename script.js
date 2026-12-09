@@ -31,9 +31,28 @@ console.log(` ${cats.length} chats à adopter `);
 
 const cardsContainer = document.querySelector(".cards");
 const adoptedCount = document.querySelector("#adopted-count");
+const filterAll = document.querySelector("#filter-kittens");const filterKittens = document.querySelector("#filter-all");const filterAvailable = document.querySelector("#filter-available");
 
-// console.log(cardsContainer);
-// console.log(adoptedCount);
+
+function updateAdoptedCount() {
+  const adoptedCats = cats.filter((cat) => cat.isAdopted == true);
+  adoptedCount.textContent = adoptedCats.length > 1 ? `${adoptedCats.length} chats adoptés` : `${adoptedCats.length} chat adopté`;
+}
+
+function marksAsAdopted(card, button) {
+  card.classList.add("adopted");
+  button.textContent = "Adopté ✓";
+  button.disabled = true;
+
+}
+
+function renderCards(catList) {
+  cardsContainer.textContent = "";
+  catList.forEach((cat) =>
+  {
+    cardsContainer.appendChild(createCard(cat));
+  })  
+}
 
 function createCard(cat) {
   const card = document.createElement("figure");
@@ -53,11 +72,41 @@ function createCard(cat) {
   cardBody.appendChild(cardTitle);
 
   const cardAge = document.createElement("p");
-  cardAge.textContent = `${cat.name} ans`;
+  cardAge.textContent = cat.age > 1 ? `${cat.age} ans` :
+    `${cat.age} an`
   cardBody.appendChild(cardAge);
-  
-  
-  return card;
-};
 
-cardsContainer.appendChild(createCard(cats[0]));
+  const cardButton = document.createElement("button");
+  cardButton.classList.add("card-button");
+  cardButton.textContent = "Adopter";
+  cardBody.appendChild(cardButton);
+
+  cardButton.addEventListener("click", () => {
+    cat.isAdopted = true;
+    marksAsAdopted(card, cardButton);
+    updateAdoptedCount();
+
+  })
+  if (cat.isAdopted == true) {
+    marksAsAdopted(card, cardButton);
+  }
+
+  return card;
+}
+ filterAll.addEventListener("click", () => {
+  renderCards(cats);
+ });
+
+ filterKittens.addEventListener("click", () => {
+  renderCards(cats.filter );
+ });
+
+  filterAll.addEventListener("click", () => {
+  renderCards(cats.filter((cat) => cat.age < 2));
+
+// cats.forEach((cat) => {
+//   cardsContainer.appendChild(createCard(cat));
+// });
+renderCards(cats);
+updateAdoptedCount();
+
