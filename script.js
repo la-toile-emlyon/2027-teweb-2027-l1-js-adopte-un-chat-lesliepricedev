@@ -93,20 +93,19 @@ function createCard(cat) {
 
   return card;
 }
- filterAll.addEventListener("click", () => {
-  renderCards(cats);
- });
+//  filterAll.addEventListener("click", () => {
+//   renderCards(cats);
+//  });
 
- filterKittens.addEventListener("click", () => {
-  renderCards(cats.filter );
- });
+//  filterKittens.addEventListener("click", () => {
+//   renderCards(cats.filter );
+//  });
 
-  filterAll.addEventListener("click", () => {
-  renderCards(cats.filter((cat) => cat.age < 2));
+//   filterAll.addEventListener("click", () => {
+//   renderCards(cats.filter((cat) => cat.age < 2));
 
 // cats.forEach((cat) => {
 //   cardsContainer.appendChild(createCard(cat));
 // });
 renderCards(cats);
 updateAdoptedCount();
-
